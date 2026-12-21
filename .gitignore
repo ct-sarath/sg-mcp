@@ -1,0 +1,49 @@
+
+# Environment configuration
+.env
+.env.*
+!.env.example
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Logs
+*.log
+/logs/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# PHP generated files
+.phpunit.cache/
+.php-cs-fixer.cache
+
+# Local database backups
+*.sql
+*.sql.gz
+/database/backups/
+
+# Uploaded files (if generated dynamically)
+/uploads/*
+!/uploads/.gitkeep
+
+# Cache and sessions
+/cache/
+/tmp/
+/sessions/
+
+# Local configuration
+config.local.php

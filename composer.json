@@ -1,0 +1,22 @@
+{
+    "name": "sg/mcp-server",
+    "description": "MCP Server built using Core PHP",
+    "type": "project",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "sarath"
+        }
+    ],
+    "minimum-stability": "stable",
+    "require": {
+        "mcp/sdk": "*",
+        "nyholm/psr7": "^1.8",
+        "laminas/laminas-httphandlerrunner": "^2.15"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": true
+        }
+    }
+}
