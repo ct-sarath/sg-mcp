@@ -1,0 +1,14 @@
+
+$token = php -r "echo bin2hex(random_bytes(32));"
+
+
+[Environment]::SetEnvironmentVariable("MCP_BEARER_TOKEN", $token, "User")
+
+# Load it into the current PowerShell session
+$env:MCP_BEARER_TOKEN = [Environment]::GetEnvironmentVariable("MCP_BEARER_TOKEN", "User")
+
+if ($env:MCP_BEARER_TOKEN) {
+    Write-Host "Bearer token configured successfully."
+} else {
+    Write-Host "Token configuration failed."
+}
