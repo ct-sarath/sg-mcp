@@ -4,18 +4,22 @@ declare(strict_types=1);
 
 require_once dirname(__DIR__) . '/vendor/autoload.php';
 
+use Dotenv\Dotenv;
+use Sg\PhpMongo\Database;
+
+$dotenv = Dotenv::createImmutable(dirname(__DIR__));
+$dotenv->load();
+
 use Http\Discovery\Psr17Factory;
 use Laminas\HttpHandlerRunner\Emitter\SapiEmitter;
 use Mcp\Server\Transport\StreamableHttpTransport;
 
 
-$config = require dirname(__DIR__) . '/config/config.php';
-
-$expectedToken = $config['bearer_token'];
+$expectedToken = $_ENV['TOKEN'];
 
 if (!$expectedToken) {
     http_response_code(500);
-    exit('MCP_BEARER_TOKEN is not configured.');
+    exit('TOKEN is not configured.');
 }
 
 

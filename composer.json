@@ -12,7 +12,8 @@
     "require": {
         "mcp/sdk": "*",
         "nyholm/psr7": "^1.8",
-        "laminas/laminas-httphandlerrunner": "^2.15"
+        "laminas/laminas-httphandlerrunner": "^2.15",
+        "vlucas/phpdotenv": "^5.8"
     },
     "config": {
         "allow-plugins": {
