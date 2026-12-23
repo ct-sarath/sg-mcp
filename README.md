@@ -6,7 +6,7 @@ It exposes calculator tools and sample API tools over Streamable HTTP. A separat
 
 ## Requirements
 
-- PHP 8.4 or later
+- PHP 8.6.1
 - Composer
 - PHP extensions: `curl`, `json`
 

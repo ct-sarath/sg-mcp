@@ -17,6 +17,7 @@ class ApiTools
             CURLOPT_TIMEOUT => 15,
             CURLOPT_CONNECTTIMEOUT => 5,
             CURLOPT_FOLLOWLOCATION => false,
+            CURLOPT_SSL_OPTIONS => CURLSSLOPT_NATIVE_CA,
             CURLOPT_HTTPHEADER => [
                 'Accept: application/json'
             ]
@@ -26,14 +27,11 @@ class ApiTools
 
         if ($response === false) {
             $error = curl_error($curl);
-            curl_close($curl);
 
             throw new RuntimeException("API request failed: " . $error);
         }
 
         $statusCode = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-
-        curl_close($curl);
 
         if ($statusCode < 200 || $statusCode >= 300) {
             throw new RuntimeException(
@@ -76,6 +74,15 @@ class ApiTools
         }
 
         return self::makeRequest('/users/' . $id);
+    }
+
+    public static function getUserPosts(int $id): array
+    {
+        if ($id < 1 || $id > 10) {
+            throw new InvalidArgumentException("User ID must be between 1 and 10.");
+        }
+
+        return self::makeRequest("/posts?userId=$id");
     }
 
     public static function getComments(int $postId): array

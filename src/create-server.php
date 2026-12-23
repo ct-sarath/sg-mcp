@@ -63,6 +63,12 @@ $server = Server::builder()
     )
 
     ->addTool(
+        handler: [ApiTools::class, 'getUserPosts'],
+        name: 'get_user_posts',
+        description: 'Fetch posts for a particular user.'
+    )
+
+    ->addTool(
         handler: [ApiTools::class, 'getComments'],
         name: 'get_comments',
         description: 'Fetch comments for a particular post.'
